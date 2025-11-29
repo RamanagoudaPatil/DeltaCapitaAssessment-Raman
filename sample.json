@@ -1,0 +1,32 @@
+{
+    "flow": {
+      "id": "flow123",
+      "name": "Data processing flow",
+      "start_task": "task1",
+      "tasks": [
+        { "name": "task1", "description": "Fetch data" },
+        { "name": "task2", "description": "Process data" },
+        { "name": "task3", "description": "Store data" }
+      ],
+      "conditions": [
+        {
+          "name": "condition_task1_result",
+          "description": "Evaluate the result of task1.",
+          "source_task": "task1",
+          "outcome": "success",
+          "target_task_success": "task2",
+          "target_task_failure": "end"
+        },
+        {
+          "name": "condition_task2_result",
+          "description": "Evaluate the result of task2.",
+          "source_task": "task2",
+          "outcome": "success",
+          "target_task_success": "task3",
+          "target_task_failure": "end"
+        }
+      ]
+    },
+    "initial_payload": {}
+  }
+  
